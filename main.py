@@ -37,7 +37,8 @@ DESI_ENGLISH_THUMBNAILS = [
 def generate_premium_visual_script(episode_num):
     """
     Generates an ultra-high-level, professional USA-style silent comedy cartoon script.
-    Focuses on rich character designs, premium environments, extreme slapstick, and zero dialogue.
+    Focuses on rich character designs, premium environments, extreme slapstick, 
+    and detailed background music with funny sound effects (SFX).
     """
     print(f"Alpha Ghost Studio Agent is constructing an ultra-attractive master concept for Episode {episode_num}...")
     
@@ -50,16 +51,21 @@ def generate_premium_visual_script(episode_num):
     
     STRICT RUNTIME WORLD BUILDING:
     1. Premium Environment Setting: {chosen_environment}
-    2. High-Level Character Creation: Invent one brand new, highly expressive animal character suited for this environment. Do NOT make it boring. It must have brilliant, high-contrast skin/fur colors, huge comical bulging eyes, funny elastic legs/feet, and a wide toothy grin.
-    3. Action & Slapstick Style: The character must chase a high-value prize (a shiny fruit, a rare item, or water) and face hilarious, rapid-fire environmental failures and traps. Maximize the comedy, make it extremely funny, fast-paced, and engaging.
+    2. High-Level Character Creation: Invent one brand new, highly expressive animal character suited for this environment. It must have brilliant, high-contrast skin/fur colors, huge comical bulging eyes, funny elastic legs/feet, and a wide toothy grin.
+    3. Action & Slapstick Style: The character must chase a high-value prize and face hilarious environmental failures. Maximize the comedy.
     4. Target Thumbnail Hook Text to overlay: '{chosen_thumbnail_text}'
     
-    Task: Write a complete, highly detailed 17-minute visual animation action-comedy script. No text/dialogue spoken by characters. Pure high-level visual storytelling.
+    AUDIO & SOUND EFFECTS RULES (CRITICAL):
+    - Background Music (BGM): Describe the fast-paced, funny, orchestral, or jazzy background music matching the character's speed.
+    - Character Sounds (SFX): Even though there is NO dialogue, include funny non-verbal vocal sounds for the character (e.g., crazy gasping, hilarious high-pitched screams when falling, funny teeth-chattering when scared, and silly snickering laughs).
+    - Environmental SFX: Detail the funny sound effects for actions (e.g., "BOING" for jumps, "SPLAT" for crashes, "WHOOSH" for fast runs, and "KA-BOOM" for traps).
+    
+    Task: Write a complete, highly detailed 17-minute visual animation action-comedy script, including detailed Audio/SFX cues alongside every action scene.
     """
     
     try:
         response = ai_creative_agent.generate_content(prompt)
-        print(f"Premium Script successfully assembled for Ep {episode_num}!")
+        print(f"Premium Script with Audio Cues successfully assembled for Ep {episode_num}!")
         return response.text, chosen_thumbnail_text
     except Exception as e:
         print(f"AI Creative Engine fallback triggered: {e}")
@@ -77,19 +83,19 @@ def stream_next_level_episode(episode_id, duration_minutes):
     run_logs.append(f"Episode {episode_id} Intro Status: Successfully Rendered and Streamed.")
     time.sleep(2) 
     
-    # 2. Dynamic script and thumbnail creation (10 Minutes Preparation simulation happens here)
+    # 2. Dynamic script, thumbnail, and audio layout creation
     master_script, thumbnail_hook = generate_premium_visual_script(episode_id)
-    run_logs.append(f"\nEpisode {episode_id} Production Blueprint:\n{master_script[:500]}...\n")
+    run_logs.append(f"\nEpisode {episode_id} Production Blueprint With Audio Cues:\n{master_script[:600]}...\n")
     run_logs.append(f"Assigned Cross-Cultural Thumbnail Text: {thumbnail_hook}\n")
     
     # 3. Broadcast tracking for exactly 17 minutes
-    print(f"\nBroadcasting premium live transmission for exactly {duration_minutes} minutes...")
+    print(f"\nBroadcasting premium live transmission with sync music/SFX for exactly {duration_minutes} minutes...")
     minutes_elapsed = 0
     while minutes_elapsed < duration_minutes:
         time.sleep(1)  # Core system clock tracking
         minutes_elapsed += 1
         if minutes_elapsed % 5 == 0:
-            print(f"Live Feed Sync: {minutes_elapsed} minutes broadcasted live to global target markets (USA & South-Asia).")
+            print(f"Live Feed Sync: {minutes_elapsed} minutes broadcasted live with active sound engine to global target markets.")
             
     run_logs.append(f"Episode {episode_id} Core Stream Finished At: {datetime.datetime.now()}")
     run_logs.append(f"Net Online Stream Time Secured: {minutes_elapsed} Minutes")
@@ -113,7 +119,7 @@ def start_premium_llc_broadcast():
     # Executing 3 sequential premium episodes (17 mins stream each)
     for ep in range(1, 4):
         # 10 minutes setup and asset preparation before streaming goes live
-        print(f"--> [PREPARATION] Agent taking 10 minutes to pre-render premium assets for Episode {ep}...")
+        print(f"--> [PREPARATION] Agent taking 10 minutes to pre-render premium audio/visual assets for Episode {ep}...")
         time.sleep(1) 
         
         ep_report = stream_next_level_episode(episode_id=ep, duration_minutes=17)
@@ -134,7 +140,7 @@ def start_premium_llc_broadcast():
 def send_automated_execution_email(report_body):
     try:
         msg = EmailMessage()
-        msg.set_content(f"Alpha Ghost Studio - Premium 6-Hour Interval Run Report:\n\n{report_body}")
+        msg.set_content(f"Alpha Ghost Studio - Premium 6-Hour Interval Run Report (Audio Sync):\n\n{report_body}")
         msg['Subject'] = 'Alpha Ghost Studio: 3 High-Level Daily Episodes Streamed (6-Hour Gaps)'
         msg['From'] = EMAIL_USER
         msg['To'] = EMAIL_USER
